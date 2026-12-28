@@ -27,6 +27,7 @@ Categories: AI & Teaching · Learning How to Learn · Personal Knowledge Mgt · 
 - [Newsletter — disASTER](https://www.damienherlihy.com/newsletter)
 
 ## Selected writing
+- [The Sharper the Image, the Blurrier the Future](https://www.damienherlihy.com/post/the-sharper-the-image-the-blurrier-the-future) — Galaxy / Essay
 - [AI: The State of Play in Language Teaching in 2024](https://www.damienherlihy.com/post/ai-the-state-of-play-for-teachers) — Galaxy / Essay
 - [Learning How to Learn: The State of Play for Teachers](https://www.damienherlihy.com/post/learning-how-to-learn-the-state-of-play-for-teachers) — Galaxy / Essay
 - [PKM for Teachers: The State of Play](https://www.damienherlihy.com/post/personal-knowledge-management-for-teachers-the-state-of-play) — Galaxy / Essay

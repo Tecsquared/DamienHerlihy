@@ -23,6 +23,7 @@ constellations (patterns), and galaxies (essays), plus a library of book/resourc
 ## Writing, by theme
 
 ### AI & Teaching
+- [The Sharper the Image, the Blurrier the Future](https://www.damienherlihy.com/post/the-sharper-the-image-the-blurrier-the-future) — Galaxy / Essay
 - [AI: The State of Play in Language Teaching in 2024](https://www.damienherlihy.com/post/ai-the-state-of-play-for-teachers) — Galaxy / Essay
 - [Centaur ELT: Learning a Language](https://www.damienherlihy.com/post/centaur-elt-learning-a-language) — Star / Note
 - [Centaur ELT: Syllabus Design](https://www.damienherlihy.com/post/centaur-elt-syllabus-design) — Star / Note

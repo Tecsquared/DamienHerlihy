@@ -1,0 +1,465 @@
+---
+/*
+  Year-in-review essay with its own scrolling design, so it does not use BaseLayout.
+  Title, date, description and share image come from src/content/posts/the-sharper-the-image-the-blurrier-the-future.md,
+  which also puts the essay on the home page, essays list, archive and search.
+*/
+import { getEntry } from 'astro:content';
+import PostHog from '../../components/PostHog.astro';
+
+const post = (await getEntry('posts', 'the-sharper-the-image-the-blurrier-the-future'))!;
+const SITE = Astro.site ?? new URL('https://www.damienherlihy.com');
+const url = new URL('/post/the-sharper-the-image-the-blurrier-the-future/', SITE).href;
+const image = new URL(post.data.image!, SITE).href;
+const title = `${post.data.title} — Damien Herlihy`;
+const person = { '@type': 'Person', '@id': new URL('/#damien', SITE).href, name: 'Damien Herlihy', url: SITE.href };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.date.toISOString(),
+  image,
+  url,
+  mainEntityOfPage: url,
+  author: person,
+  publisher: person,
+  isPartOf: { '@id': new URL('/#website', SITE).href },
+  articleSection: post.data.category,
+  keywords: post.data.tag,
+  inLanguage: 'en',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={post.data.description} />
+    <link rel="canonical" href={url} />
+    <link rel="describedby" href="/llms.txt" type="text/markdown" />
+    <meta name="theme-color" content="#04080f" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={post.data.description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={post.data.description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/images/posts/the-sharper-the-image-the-blurrier-the-future/mirror.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Outfit:wght@300;400&family=Noto+Sans+Thai:wght@400&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+    <PostHog />
+    <style is:inline>
+:root{--bg:#04080f;--ink:#eceae3;--read:#d6d3ca;--dim:#aaa7b3;--faint:#8d8a99;--gold:#d9a94f;--bright:#edc878;--hair:rgba(236,234,227,.14);--display:Fraunces,Georgia,serif;--sans:Outfit,system-ui,sans-serif;--ease:cubic-bezier(.32,.72,0,1);--col:580px;--pad:26px;color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--read);font:350 20px/1.7 var(--display);overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.logo{position:absolute;z-index:4;top:26px;left:clamp(26px,4vw,56px);font:300 18px/1 var(--sans);letter-spacing:.01em;color:var(--ink);text-decoration:none}.logo b{font-weight:400;color:var(--bright)}
+/* opening */
+.stage{position:relative;height:300svh}.stage>.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.pin:after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 16%,transparent 80%,var(--bg))}
+.title{position:absolute;z-index:2;left:0;right:0;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(26px,8vw,120px) clamp(48px,11svh,110px);background:radial-gradient(75% 60% at 18% 82%,rgba(4,8,15,.82),rgba(4,8,15,.5) 50%,transparent)}
+h1{margin:0;font:340 clamp(42px,6.3vw,92px)/1.04 var(--display);letter-spacing:-.022em;color:var(--ink);max-width:13em;text-wrap:balance}h1 em{display:block;color:var(--gold);font-weight:340}
+.title p{margin:26px 0 0;font:300 clamp(18px,1.5vw,21px)/1.55 var(--sans);color:var(--ink);max-width:30em}
+/* text */
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--col)) minmax(0,1fr);padding:clamp(90px,15vh,150px) var(--pad)}
+.t{grid-column:2;align-self:center}.t>*{margin:0 0 1.35em}.t>:last-child{margin-bottom:0}
+h2{font:360 clamp(32px,3.2vw,42px)/1.14 var(--display);letter-spacing:-.015em;color:var(--ink);text-wrap:balance;scroll-margin-top:16vh}.t>h2{margin-bottom:.85em}
+.t .big{font-style:italic;font-size:clamp(24px,2.2vw,30px);line-height:1.4;color:var(--bright)}.t>.big{margin-bottom:.85em}
+/* what the finished text can use: links, notes, lists, quotes, voices, screenshots */
+.t a,.refs a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.2em;transition:color .2s}.t a:hover,.refs a:hover{color:var(--bright)}
+sup{font:400 .68em/0 var(--sans);vertical-align:.5em;margin-left:.12em}.t sup a{color:var(--gold);text-decoration:none;padding:.4em .2em}
+.t h3{font:380 clamp(23px,2vw,26px)/1.3 var(--display);color:var(--ink);margin:1.9em 0 .6em}
+.t ul,.t ol{padding-left:1.25em}.t li{margin-bottom:.5em;padding-left:.2em}.t li::marker{color:var(--gold);font-family:var(--sans);font-size:.85em}
+.t .pull{font:340 clamp(30px,3vw,42px)/1.22 var(--display);letter-spacing:-.014em;color:var(--ink);margin:1.5em 0;text-wrap:balance}
+.t .shout{font:400 clamp(30px,3.4vw,46px)/1.1 var(--sans);color:var(--bright);margin:1.1em 0}
+.t .talk{margin:1.6em 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.5em 1.2em}.talk dt{font:400 17px/2 var(--sans);color:var(--gold)}.talk dd{margin:0}
+.t .shot{margin:2em 0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--hair);border-radius:6px}.shot figcaption{font:300 16px/1.5 var(--sans);color:var(--dim);margin-top:12px}
+.refs{font:300 17px/1.6 var(--sans);color:var(--dim)}
+blockquote{margin:0;padding:0;font-style:italic;font-size:clamp(24px,2.2vw,30px);line-height:1.4;color:var(--bright)}
+blockquote footer{font:300 16px/1.5 var(--sans);color:var(--dim);margin-top:16px}
+/* side drawings */
+.fig{grid-column:3;grid-row:1;margin:0;justify-self:center;width:min(400px,96%)}
+.fig>div{position:sticky;top:14vh}.fig canvas{display:block;width:100%;height:min(560px,70vh)}
+.fig figcaption{font:300 15px/1.4 var(--sans);color:var(--faint);text-align:center;margin-top:12px}
+/* drawings that open across the page */
+.wide{position:relative;margin:0;height:max(56.25vw,66svh);overflow:hidden;--m:linear-gradient(90deg,transparent var(--ix,-14vw),#000 calc(var(--ix,-14vw) + 14vw),#000 calc(86vw - var(--ix,-14vw)),transparent calc(100vw - var(--ix,-14vw)));-webkit-mask:var(--m);mask:var(--m)}
+.wide .in{position:absolute;top:0;left:50%;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
+.wide img,.wide canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ring{margin-bottom:clamp(56px,9vh,90px)}
+.wide figcaption{position:absolute;z-index:1;left:0;right:0;bottom:1.2%;text-align:center;font:400 clamp(24px,2.4vw,34px)/1.2 var(--display);color:var(--ink)}
+.wide:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--bg),transparent 14%,transparent 84%,var(--bg))}
+.by{font-size:16px!important;color:var(--dim)!important;margin-top:18px!important}
+section.tight,main section+section{padding-top:0}.t>.big:last-child{margin-bottom:0}section:has(+.shelf),section:has(+.shots),section:has(+.tight){padding-bottom:clamp(50px,8vh,80px)}
+/* a conversation, and the headlines */
+.chat{display:grid;gap:12px;font:300 19px/1.5 var(--sans);color:var(--ink)}.chat p{margin:0;max-width:86%;padding:12px 18px;border-radius:16px;border:1px solid rgba(236,234,227,.24)}.chat b{font-weight:400;color:var(--dim)}.chat .me{justify-self:end;background:rgba(236,234,227,.05);border-bottom-right-radius:4px}.chat .cc{justify-self:start;border-color:rgba(217,169,79,.5);border-bottom-left-radius:4px}.chat .cc b{color:var(--bright)}
+.t .thumbs{list-style:none;padding:0;margin:1.5em 0 1.7em}.t .thumbs li+li{border-top:1px solid rgba(217,169,79,.4)}.t .thumbs li{padding:.5em 0;margin:0;font:400 clamp(27px,3vw,38px)/1.16 var(--sans);letter-spacing:-.01em;color:var(--bright);text-wrap:balance}
+.three{padding-left:1.1em!important}.t .three li{margin-bottom:1.2em}.three b{font-weight:400;color:var(--bright)}#ps b{font-weight:400;color:var(--bright)}
+/* the shelf: four sites as four books */
+.shelf{padding:0 var(--pad) 20px}.shelf .note{position:relative;margin:-7% 0 40px;text-align:center;font:300 16px/1.5 var(--sans);color:var(--dim)}.board{position:relative;width:min(1180px,100%);margin:auto;aspect-ratio:1800/1018}.board>img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 74%,transparent 87%);mask:linear-gradient(#000 74%,transparent 87%)}
+.books{--H:min(24vw,284px);position:absolute;left:0;right:0;bottom:40.9%;display:flex;justify-content:center;align-items:flex-end;perspective:1300px}
+.book{--sw:calc(var(--H)*.2*var(--w));--cw:calc(var(--H)*.84);position:relative;flex:none;height:calc(var(--H)*var(--h));width:var(--sw);transform-style:preserve-3d;transition:width .9s var(--ease),transform .9s var(--ease);-webkit-tap-highlight-color:transparent}
+.book.open{width:calc(var(--sw)*.42 + var(--cw) + 26px);transform:translateZ(46px)}
+.spine,.cover{position:absolute;top:0;bottom:0;backface-visibility:hidden;border:1.5px solid #e7be74;background:#070d17;transition:visibility .9s,transform .9s var(--ease),left .9s var(--ease),filter .9s}
+.spine{left:0;width:var(--sw);transform-origin:100% 50%;display:grid;place-items:center;border-radius:3px 2px 2px 3px;background:repeating-linear-gradient(90deg,rgba(231,190,116,.13) 0 1px,transparent 1px 4px) 0/22% 100% no-repeat,linear-gradient(#e7be74,#e7be74) 0 7%/100% 1.5px no-repeat,linear-gradient(#e7be74,#e7be74) 0 9%/100% 1px no-repeat,linear-gradient(#e7be74,#e7be74) 0 81%/100% 1.5px no-repeat,linear-gradient(#e7be74,#e7be74) 0 83%/100% 1px no-repeat,#070d17}
+.spine em{writing-mode:vertical-rl;font:italic 380 calc(var(--H)*.069)/1 var(--display);color:var(--bright);white-space:nowrap;margin-bottom:12%}
+.spine:after{content:"";position:absolute;left:50%;bottom:4.5%;width:calc(var(--sw)*.4);aspect-ratio:1;transform:translateX(-50%);background:var(--bright);clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%)}
+.cover{visibility:hidden;left:var(--sw);width:var(--cw);transform-origin:0 50%;transform:rotateY(90deg);border-radius:2px 5px 5px 2px;padding:calc(var(--H)*.05);display:flex;flex-direction:column;gap:calc(var(--H)*.02);box-shadow:inset 0 0 0 4px #070d17,inset 0 0 0 5px rgba(231,190,116,.55),4px 0 0 -1px #0a111d,5px 0 0 -1px rgba(231,190,116,.6)}
+.cover img{width:100%;flex:1;min-height:0;object-fit:contain;padding:0 4%;display:block;mix-blend-mode:lighten}
+.cover:after{content:attr(data-name);font:400 calc(var(--H)*.075)/1.15 var(--display);text-align:center;white-space:nowrap;padding-bottom:calc(var(--H)*.035);color:#e7be74;background:linear-gradient(115deg,#b98a42,#f6dda6 38%,#d9ab5c 62%,#f3d697);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000)}
+.open .spine{left:calc(var(--sw)*-.58 + 13px);transform:rotateY(-66deg)}.open .cover{visibility:visible;left:calc(var(--sw)*.42 + 13px);transform:rotateY(9deg)}
+
+/* three framed screenshots */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,4vw,56px) clamp(24px,3vw,44px);max-width:1200px;margin:0 auto;padding:0 clamp(26px,6vw,80px) clamp(70px,11vh,110px);align-items:start}
+.shots figure{margin:0}.shots figure:first-child{grid-column:1/3;width:min(860px,100%);justify-self:center;--f:46px}.shots button{display:block;width:100%;padding:0;background:#070d17;cursor:zoom-in;border:var(--f,38px) solid transparent;border-image:url(/images/posts/the-sharper-the-image-the-blurrier-the-future/frame.png) 124 stretch;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}
+.shots button{position:relative}.shots button:after{content:"";position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(4,8,15,.86) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23edc878' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M19 11h4v4M15 23h-4v-4M23 11l-5 5M11 23l5-5'/%3E%3C/svg%3E") center/100%}.shots img{display:block;width:100%;height:auto}.shots figcaption{font:300 16px/1.5 var(--sans);color:var(--dim);text-align:center;margin-top:12px}
+dialog{border:1px solid rgba(231,190,116,.5);border-radius:8px;background:#070d17;padding:0;width:min(1400px,94vw);max-width:none;max-height:92svh;color:var(--ink)}dialog::backdrop{background:rgba(2,4,8,.86)}dialog div{overflow:auto;max-height:calc(92svh - 50px)}dialog img{display:block;width:100%;min-width:860px;height:auto}dialog button{display:block;margin-left:auto;height:48px;padding:0 20px;background:none;border:0;color:var(--bright);font:400 17px/1 var(--sans);cursor:pointer}
+/* prompts from the past: a chat box that types itself, then feeds the black hole */
+.past{position:relative;padding:64px var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--col)) minmax(0,1fr);row-gap:20px;font-family:var(--sans)}
+.past svg.rule{position:absolute;left:0;width:100%;height:10px;color:rgba(236,234,227,.42);-webkit-mask:linear-gradient(90deg,transparent 70px,#000 24%,#000 76%,transparent);mask:linear-gradient(90deg,transparent 70px,#000 24%,#000 76%,transparent)}.past .rule:first-child{top:0}.past .rule:last-child{bottom:0}
+.past .from{grid-column:2;margin:0;font:400 17px/1.4 var(--sans);color:var(--bright)}
+.past canvas.eye{grid-column:1;grid-row:1/3;width:180px;height:136px;justify-self:end;margin-right:26px;align-self:center}
+.past canvas.fly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.past ol{grid-column:2;list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.past li{transition:opacity .5s}.past li.wait{opacity:0}
+.past time{display:block;font:300 15px/1.4 var(--sans);color:var(--faint);margin-bottom:8px}.past time.same{display:none}
+.past q{quotes:none;position:relative;display:block;padding:15px 62px 15px 20px;border:1px solid rgba(236,234,227,.24);border-radius:16px;background:rgba(236,234,227,.035);font:300 21px/1.5 var(--sans);color:var(--ink);transition:border-color .4s}
+.past q:after{content:"";position:absolute;right:13px;bottom:13px;width:35px;height:35px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 35' fill='none' stroke='%2304080f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 25V11M11.5 17l6-6 6 6'/%3E%3C/svg%3E") center/100%;transition:filter .3s,opacity .3s,transform .5s var(--ease)}
+.past q.typing{border-color:rgba(217,169,79,.6)}.past q.typing:after{filter:grayscale(1);opacity:.35}.past q.send:after{transform:scale(1.14)}
+.past u{text-decoration:none;opacity:0}
+.past i{display:inline-block;width:2px;height:1.15em;background:var(--bright);vertical-align:-.2em;margin:0 -2px 0 0;visibility:hidden}.past i.on{visibility:visible;animation:blink 1.06s steps(1) infinite}.past i.busy{animation:none}
+body.still .past i{animation:none}
+@keyframes blink{50%{opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#still{position:fixed;z-index:5;right:16px;bottom:16px;width:40px;height:40px;padding:0;background:rgba(4,8,15,.7);border:1px solid rgba(236,234,227,.3);border-radius:50%;cursor:pointer;opacity:.7;transition:opacity .2s}#still[hidden]{display:none}#still:hover,#still:focus-visible{opacity:1}
+@media(max-width:760px){#still{right:8px;bottom:10px;width:44px;height:44px;background:#04080f;opacity:.9;transition:opacity .25s,transform .25s}#still:before{inset:15px 16px}#still.off:before{inset:14px 13px 14px 17px}#still.away:not(:focus-visible){opacity:0;transform:translateY(70px);pointer-events:none}.lead{margin-top:-18svh;position:relative;z-index:2}}
+@media(max-width:760px){.shelf .note{margin:-100px 0 24px}}
+#still:before{content:"";position:absolute;inset:13px 14px;border:solid var(--ink);border-width:0 3px}#still.off:before{inset:12px 12px 12px 15px;border:0;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+/* chapters at the side */
+#rail{position:fixed;z-index:5;left:0;top:50%;transform:translateY(-50%);padding:14px 26px 14px 0}
+#rail a{display:flex;align-items:center;height:26px;padding-left:26px;text-decoration:none;font:300 15px/1 var(--sans);color:var(--dim)}
+#rail a:before{content:"";width:16px;height:1.5px;background:#777483;transition:width .5s var(--ease),background .3s;flex:none}
+#rail a span{margin-left:14px;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .4s var(--ease);background:rgba(4,8,15,.88);padding:5px 10px;border-radius:4px;pointer-events:none}
+#rail a.now:before{width:32px;background:var(--bright)}#rail a.now{color:var(--ink)}
+#rail a:hover:before{width:32px;background:var(--ink)}
+#rail:hover span,#rail:focus-within span,#rail.open span{opacity:1;transform:none;pointer-events:auto}
+#rail button{display:none}
+/* ending */
+#fin{display:block;text-align:center;padding-top:0;padding-bottom:16vh}#fin p{margin:0 auto;font:340 clamp(34px,4.6vw,64px)/1.14 var(--display);letter-spacing:-.018em;color:var(--ink);max-width:15em;text-wrap:balance}#fin em{color:var(--gold)}
+#ps{padding-top:0;padding-bottom:0}#refs{position:relative;z-index:2;margin-top:-6svh}#ps h2{font-size:28px}
+#rail:not(:hover):not(:focus-within) a{width:58px}
+@media(max-width:1099px),(hover:none){
+ #rail:not(.open){padding:0}#rail:not(.open) a{width:16px!important;padding-left:0;height:15px;pointer-events:none;visibility:hidden}#rail:not(.open) a:before{visibility:visible}#rail:not(.open) span{display:none}
+ #rail a:before{width:7px}#rail a.now:before{width:14px}
+ #rail button{display:block;position:absolute;inset:-14px auto -14px 0;width:44px;background:none;border:0;padding:0;z-index:2}
+ #rail.open{padding:16px 20px 16px 0;background:#070c15;border:1px solid var(--hair);border-left:0;border-radius:0 8px 8px 0;max-height:92svh;overflow-y:auto}#rail.open a{height:44px;padding-left:14px;width:auto;pointer-events:auto}#rail.open button{display:none}#rail.open span{background:none}}
+@media(max-width:1099px){
+ section{padding-top:clamp(64px,10vh,96px);padding-bottom:clamp(64px,10vh,96px)}
+ .fig{grid-column:2;grid-row:auto;width:100%;margin-top:44px}.fig>div{position:static}.fig canvas{height:min(430px,78svh);max-width:350px;margin:auto}
+ .past{grid-template-columns:minmax(0,1fr) minmax(0,var(--col)) minmax(0,1fr)}}
+@media(max-width:860px){.past{grid-template-columns:minmax(0,var(--col));justify-content:center;padding-top:44px;padding-bottom:52px;row-gap:14px}.past .from,.past ol,.past canvas.eye{grid-column:1}.past canvas.eye{grid-row:auto;justify-self:start;width:120px;height:92px;margin:0 0 -4px -22px}}
+@media(max-width:760px){
+ body{font-size:19px}.past q{font-size:19px;padding-left:16px}
+ #open{height:220svh}#close{height:200svh!important}#refs{margin-top:-18svh}
+ .title{background:linear-gradient(rgba(4,8,15,0) 48%,rgba(4,8,15,.66) 66%,rgba(4,8,15,.8) 84%,transparent)}
+ .wide .in{transform:translateX(calc(-1*var(--fx,50%)))}}
+@media(max-width:760px){.shots{grid-template-columns:1fr;padding-inline:14px}.shots figure:first-child{grid-column:1}.shots figure,.shots figure:first-child{--f:26px}.chat{font-size:18px}
+ .shelf{padding-inline:0;overflow:hidden}.board{width:760px;margin-left:calc(50% - 380px)}.books{--H:196px}.board{margin-bottom:-70px}}
+@media(max-width:480px){#ring{height:120vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{:root{--bg:#fff;--ink:#111;--read:#222;--dim:#444;--faint:#555;--gold:#7a5510;--bright:#7a5510}.stage,.stage .title{height:auto!important}.stage>.pin,dialog,#close,#rail,#still,.fig,.past canvas,.past i,.wide canvas,.wide:after{display:none!important}.title{position:static;background:none;padding:90px 26px 0}.past u,.past li.wait{opacity:1}.wide{-webkit-mask:none;mask:none;height:auto;break-inside:avoid}.wide .in{position:static;transform:none;aspect-ratio:auto}.wide img{position:static;height:auto}section{padding-block:32px}#refs{margin:0}}
+</style>
+    <noscript><style is:inline>.stage{height:100svh!important}#close,.fig{display:none!important}</style></noscript>
+  </head>
+  <body data-title={post.data.title} data-category={post.data.category}>
+<a class="logo" href="/" aria-label="Damien Herlihy, home"><b>Damien.</b>Herlihy</a>
+<header class="stage" id="open"><div class="pin"><canvas role="img" aria-label="A man in a long coat stands in the dark before a tall, warped gilt mirror. The scene sharpens as you scroll, but the reflection stays in blocks."></canvas></div>
+<div class="title"><h1>The Sharper the Image, <em>the Blurrier the Future</em></h1><p>I spent the year finding out what AI could do. I’m still recovering.</p><p class="by">28 Dec 2026 · Damien Herlihy</p></div></header>
+<nav id="rail" aria-label="Chapters"><button aria-label="Show chapters"></button></nav>
+<main>
+<section class="lead"><div class="t">
+<p>In 2023, <a href="https://www.newyorker.com/tech/annals-of-technology/chatgpt-is-a-blurry-jpeg-of-the-web">Ted Chiang</a> compared ChatGPT to “a blurry JPEG of all the text on the Web.” Everything a large language model (LLM) produced seemed to have six fingers, even the essays.</p>
+<p>It was a bit of a freak show.</p>
+<p class="big">Roll up, roll up and see the world-famous AI! Watch it produce grotesque videos of Will Smith eating spaghetti, try to count the number of ‘r’s in strawberry, and show Pope Francis in a puffer jacket, albeit with an extra finger or two.</p>
+<p>But something changed in 2026: the circus freak show morphed into a legitimate freak-out show. This novelty was turning into a world-defining tool, for better or worse.</p>
+<p>This is my round-up of 2026: how the blurry image came into focus, as seen by a language teacher.</p></div>
+<figure class="fig" data-fig="eat"><div><canvas role="img" aria-label="Line drawing of a machine with a wide funnel. Letters fall in at the top and a black hole behind its round window swallows them"></canvas></div></figure></section>
+
+<section><div class="t"><h2 id="keyboard">No code, no keyboard, no problem</h2>
+<p>My school sits near Thailand’s disputed border with Cambodia. When the New Year’s fireworks went up, the bombing was still fresh in everyone’s minds.</p>
+<p>Around the same time, my news feeds lit up with Claude Code, a way to interact with your computer. The computer still spoke code, but you didn’t have to anymore.</p>
+<p>I got my first inkling of how big this might be from a modest Thai keyboard app. My old laptop had both English and Thai on the keys. My latest computer doesn’t, which made typing in Thai difficult. So I asked Claude Code to make a Thai keyboard that displayed on my screen—and voilà, a few minutes later, I had one that worked. It sat snugly in the bottom centre of my screen and showed where each Thai symbol lived on my keyboard.</p>
+<p>Making updates was as easy as having a conversation:</p>
+<div class="chat"><p class="me"><b>Me:</b> <span>I want a more modern design.</span></p><p class="cc"><b>Claude Code:</b> <span>Done!</span></p>
+<p class="me"><b>Me:</b> <span>I want the keystrokes to show up on the keyboard.</span></p><p class="cc"><b>Claude Code:</b> <span>Done!</span></p>
+<p class="me"><b>Me:</b> <span>I want a touch-typing program.</span></p><p class="cc"><b>Claude Code:</b> <span>Done, done, done!</span></p></div>
+<p>Let that sink in for a minute. I have no coding experience, yet the only limits were my imagination—and my token balance, of course!</p>
+<p>Somehow, those overcooked YouTube thumbnail claims looked slightly less well done:</p>
+<ul class="thumbs"><li>INSANE</li><li>CODERS ARE LOSING THEIR MINDS</li><li>IT’S OVER</li></ul>
+<p>Those titles now seemed quite reasonable. If anything, the YouTubers were underselling Claude Code.</p>
+<p>I’d made myself a keyboard app. Naturally, the next sensible step was to build four websites.</p></div>
+<figure class="fig" data-fig="keys"><div><canvas role="img" aria-label="Line drawing of a brass-framed screen on a geared stand. A Thai keyboard sits at the bottom of the screen and its keys light up as Thai words are typed"></canvas></div></figure></section>
+
+<div class="past"><p class="from">From my chat history, typos and all</p><ol><li><time>4 March 2026</time><q>We are working on Damien Herlihy web site</q></li><li><time>1 August 2026</time><q>Videos dont pop up to fill the whole screen of a mobiel and sometimes appear under and difficult to watch.</q></li><li><time>27 August 2026</time><q>run a quick fix on www.tecschool.org with centreing of text it is not aligned right...</q></li></ol></div>
+
+<figure class="wide" id="path" style="--fx:38%"><div class="in"><img loading="lazy" decoding="async" src="/images/posts/the-sharper-the-image-the-blurrier-the-future/path.jpg" alt="The man in the long coat walks along a path of gold dust that curls into an enormous black hole, with constellations around it."><canvas aria-hidden="true"></canvas></div></figure>
+
+<section><div class="t"><h2 id="blackhole">Enter via the black hole</h2>
+<p>Over the past ten years, I had tinkered with websites, learned some of the basic terminology, and leaned heavily on templates. After months of work, the result usually worked. It just never looked the way I’d imagined. I didn’t have the HTML and CSS chops to get what was in my head onto the page.</p>
+<p>Case in point: my blog. I had grand ideas for interactivity, but no way to build them until Claude Code came along. I no longer needed to know HTML and CSS; I just needed an idea and some taste.</p>
+<p>I used to labour over getting a title to align correctly across multiple devices. Now I could spend that time on an absurd <a href="https://www.damienherlihy.com/post/centaur-elt-effect-becomes-a-prompt">trip through a black hole</a>, where readers explore my old blog posts. I also built a universe theme where the articles at the top of my page cluster into constellations to show the connections between what I’m writing about.</p>
+<p>All four websites finally look the way I pictured them. What do you think?</p></div></section>
+
+<!-- the four websites, as books: swap this block to change the idea -->
+<div class="shelf"><div class="board"><img src="/images/posts/the-sharper-the-image-the-blurrier-the-future/sk-shelf.png" alt=""><div class="books">
+<a class="book open" aria-label="Damien Herlihy, website" href="https://www.damienherlihy.com" style="--h:1;--w:1"><span class="spine"><em>Damien Herlihy</em></span><span class="cover"><img src="/images/posts/the-sharper-the-image-the-blurrier-the-future/emblem-1.jpg" alt=""></span></a>
+<a class="book" aria-label="TEC School, website" href="https://www.tecschool.org" style="--h:.9;--w:.86"><span class="spine"><em>TEC School</em></span><span class="cover"><img src="/images/posts/the-sharper-the-image-the-blurrier-the-future/emblem-2.jpg" alt=""></span></a>
+<a class="book" aria-label="Language Layouts, website" href="https://www.languagelayouts.com" style="--h:.95;--w:1.08"><span class="spine"><em>Language Layouts</em></span><span class="cover"><img src="/images/posts/the-sharper-the-image-the-blurrier-the-future/emblem-3.jpg" alt=""></span></a>
+<a class="book" aria-label="Cliffhanger English, website" href="https://www.cliffhangerenglish.com" style="--h:1.04;--w:.94"><span class="spine"><em>Cliffhanger English</em></span><span class="cover"><img src="/images/posts/the-sharper-the-image-the-blurrier-the-future/emblem-4.jpg" alt=""></span></a></div></div><p class="note">Open a book to visit.</p></div>
+
+<section class="tight"><div class="t"><p>Claude Code had helped me build something I could already picture. Could AI help me see something I’d missed in a lesson?</p></div></section>
+
+<div class="past"><p class="from">From my chat history</p><ol><li><time>September 2026</time><q>Can you transcribe it?</q></li><li><time class="same">September 2026</time><q>Look for any patterns.</q></li><li><time class="same">September 2026</time><q>Was labelled praise her SMART goal?</q></li></ol></div>
+
+<section><div class="t"><h2 id="needle">Needle in a haystack</h2>
+<p>When I observe a teacher’s lesson, the most useful patterns are easy to miss because they take so long to find. Sometimes I’d transcribe parts of a lesson, though I never had the time to do the whole thing. Other times, I’d tally how often a student talked in class, but that was a luxury too, not something I could do for every observation.</p></div></section>
+
+<div class="shots">
+<figure><button type="button" aria-label="Enlarge: Lesson plan vs actual"><picture><source media="(max-width:760px)" srcset="/images/posts/the-sharper-the-image-the-blurrier-the-future/shot-1-phone.jpg" width="1020" height="1497"><img loading="lazy" src="/images/posts/the-sharper-the-image-the-blurrier-the-future/shot-1.jpg" width="1400" height="1022" alt="Chart of eight lesson activities with planned and actual minutes. Rule cards ran 3:33 under plan; letter sorting and lemonade each ran just over a minute long."></picture></button><figcaption>Lesson plan vs actual</figcaption></figure>
+</div>
+
+<section class="tight"><div class="t">
+<p>With AI, I now get a full transcript with timestamp links that take me straight to that moment in the video. One teacher’s SMART goal was to label good behaviour rather than use generic praise like “Good work.” I could pull up examples of praise from across the lesson and see how close the teacher came to that goal. Then I created personalised materials to help them improve, based directly on the transcript.</p>
+<p>For me, this is where AI works best. It’s also the idea behind my <a href="https://www.damienherlihy.com/post/centaur-elt-push-the-model-further">Centaur ELT series</a>. <a href="https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged">Ethan Mollick</a> describes the division between human and AI like this: “Centaur work has a clear line between person and machine, like the clear line between the human torso and horse body of the mythical centaur.”</p>
+<p>AI does the tedious legwork of combing through a recorded lesson. My expertise goes into deciding what to do with what it finds, and how to use it to help a teacher develop.</p>
+<p>I’d used AI to help one teacher get better at one thing. Next, I wanted to go bigger. What would I build for my students if I didn’t have to build it all myself?</p></div>
+<figure class="fig" data-fig="lens"><div><canvas role="img" aria-label="Line drawing of a great magnifying lens over a haystack, with film reels turning on each side. A transcript runs through the lens and the words Good work light up"></canvas></div></figure></section>
+
+<div class="past"><p class="from">From my chat history, about a character in a story</p><ol><li><time>8 August 2026</time><q>In the sleeve, she has two guinea pigs who are like her special power.</q></li><li><time class="same">8 August 2026</time><q>muffine is darker colour while cookie has some white</q></li><li><time class="same">8 August 2026</time><q>I want her origin story trapped in a collapsed builing and wil the guinea pigs be able to find her.</q></li></ol></div>
+
+<figure class="wide" style="--fx:60%"><div class="in"><img loading="lazy" decoding="async" src="/images/posts/the-sharper-the-image-the-blurrier-the-future/book.jpg" alt="An immense open book lies in the night like a landscape. Tiny figures walk off the edge of the page along a line of stars."></div></figure>
+
+<section><div class="t"><h2 id="books">An extensive reading app, books and all</h2>
+<blockquote>“In a world where our abilities make leaps every couple of weeks, we need techniques that allow us to do things we didn’t really consider or believe possible.”<footer>— <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">Felix Rieseberg</a></footer></blockquote>
+<p>So I raised my ambitions to match the tools. I wanted to design my own extensive reading app from the ground up—including the books.</p>
+<p>A year ago, that would have taken ten people. This year, it took just one: me. The app, <a href="https://www.cliffhangerenglish.com">Cliffhanger English</a>, is now up and running.</p></div>
+<figure class="fig" data-fig="book"><div><canvas role="img" aria-label="Line drawing of a pop-up book on a geared stand. Tiny characters climb out of the page towards a cliff edge"></canvas></div></figure></section>
+
+<section class="tight"><div class="t"><p>I felt like the circus performer who keeps a row of plates spinning on sticks, running back to each one before it falls. Here are three of my plates:</p>
+<ol class="three"><li data-n="1"><b>World-building:</b> I took inspiration from a Choose Your Own Adventure series I’d loved ten years earlier. I mapped the plot as a branching tree so I could see where each choice would take the reader. Then I asked AI to interview me as the author. I brainstormed out loud while it asked follow-up questions, took notes, and organised my answers. Once I had a story to work with, I used Higgsfield to generate images and video. It wasn’t a one-shot process. I had to make character profiles and reference images for each scene first, then carry those references through to the next image or clip. Getting one good picture was easy. Getting a character to look like the same person from one shot to the next was the hard part.</li>
+<li data-n="2"><b>App design:</b> I borrowed ideas from other apps, built versions, and spent most of my time deciding what to leave out.</li>
+<li data-n="3"><b>Graded language:</b> I had to work out which word lists to use and which sentence structures would suit each level. A sentence can be made up of common words and still be hard to follow. I gave several AI agents the same guidance, compared what they came back with, and did the final check myself. Each version had to be readable at its level, but the real test was whether I’d want to read it myself, even if it weren’t a language-learning tool.</li></ol>
+<p>AI helped with all three plates, but it couldn’t tell me whether the story was worth reading. That was a question of taste. When Notion CEO <a href="https://www.youtube.com/watch?v=ill76IbVuM8&amp;t=671s">Ivan Zhao</a> discusses hiring, he highlights capability, taste, and agency, and he puts more weight on the last two as AI makes technical skills more widely available. Choosing to build a reader at all was agency. Deciding which features to leave out, and which story to put in a beginner’s hands, was taste.</p>
+<p>Getting all those plates spinning was the fun part. But each new one was another I had to run back to. By December, the plates were wobbling, and so was I.</p></div></section>
+
+<figure class="wide" id="ring"><div class="in"><img loading="lazy" decoding="async" src="/images/posts/the-sharper-the-image-the-blurrier-the-future/ring-clear.jpg" alt="The man in the long coat stands small and tired in a faint circus ring, looking up at five tall poles that lean and wobble. A black hole spins on top of each one."><canvas aria-hidden="true"></canvas></div><figcaption>Spinning plates</figcaption></figure>
+
+<div class="past"><p class="from">From my chat history</p><ol><li><time>23 September 2026</time><q>why?</q></li><li><time class="same">23 September 2026</time><q>okay now what</q></li><li><time>15 November 2026</time><q>what is the next quizlet or flashcard of the future</q></li></ol></div>
+
+<section><div class="t"><h2 id="wrong-end">The wrong end of the centaur</h2>
+<p>I went into the last quarter of the year at full tilt. Agents could now spawn agents, and you could remote-control them all from your phone. Somehow, I’d stopped knowing when to call it a day. The researcher <a href="https://newsroom.haas.berkeley.edu/magazine/fall-2026/ai-work-intensification-study/">Xingqi Maggie Ye</a> puts it well, noting that “work seeped into moments that used to function as natural stopping points.”</p>
+<p>There was never a stopping point. There was always another project to explore, another idea to bring to life… another plate to keep spinning.</p>
+<p>What if I also created a virtual world where students could interact with characters from the book? What if I created a Thai language course? What if I helped my son create a computer game with his pet guinea pigs as the avatars?</p>
+<p>No wonder I felt spent. I don’t know if humans are meant to work at this level for this long.</p>
+<p class="big">Was I actually becoming <a href="https://pluralistic.net/2024/08/02/despotism-on-demand/">Cory Doctorow’s</a> reverse centaur—someone who is harnessed to the machine rather than controlling it?</p></div>
+<figure class="fig" data-fig="reverse"><div><canvas role="img" aria-label="Line drawing of a small man in a long coat, harnessed to an enormous clockwork machine that holds his reins"></canvas></div></figure></section>
+
+<section><div class="t"><h2 id="jpeg">Whatever happened to the blurry JPEG?</h2>
+<p>Somewhere along the way, the blurry JPEG had gone 4K. Will Smith actually looked like Will Smith eating spaghetti. The joke used to be how easy it was to tell it was fake. Now I only know because I’m in on the joke.</p>
+<p>So, what happens when I’m no longer in on the joke? When none of us can tell truth from lie? This year, I stopped needing to code. Video editing feels next. It took me ten years of slow, manual work to become competent in Premiere Pro. Now I spend very little time in the timeline and far more on the artistic direction. But I can only make those higher-level decisions because I did the groundwork. What happens to someone who never had to?</p>
+<p class="big">First coding, then video editing. What else could fall? Language teaching? Human agency? The world?</p>
+<p>It seems a bit of a Faustian deal, doesn’t it? I’ll give you the power to generate as many realistic films of Will Smith eating spaghetti as you want, but at the same time, I’ll cause the collapse of society as you know it.</p>
+<p>I can’t tell you what will fall next. But I can ask a language teacher’s question: if I couldn’t tell whether I was talking to a person or an AI, would it matter to me?</p></div>
+<figure class="fig" data-fig="jpeg"><div><canvas role="img" aria-label="Line drawing of an old plate camera. The portrait on its screen keeps sharpening and breaking back into blocks"></canvas></div></figure></section>
+
+<section><div class="t"><h2 id="thai">Who do I actually want to speak Thai to?</h2>
+<p>Everyone now has a perfectly good language partner in their pocket, ready to give practice and feedback. Yet when was the last time I used an LLM to practise Thai? When did I last find myself wanting to tell an LLM something in Thai?</p>
+<p>I reach for Thai when there’s a real person in front of me and something at stake. So yes, it would matter. Deep down, language learning is about talking to people, not to a distorted mirror made from the average of the internet.</p>
+<p>As we’re inundated with AI slop, I think people will start placing a premium on human experiences. And what’s more human than struggling to share your view of the world with another person in a second language?</p>
+<p class="big">So roll up, roll up and see the world-famous human being! Watch them get their tones wrong, forget the word they knew yesterday, and try to land a joke in Thai. No two shows are the same.</p></div>
+<figure class="fig" data-fig="tent"><div><canvas role="img" aria-label="Line drawing of a small circus tent with its flaps tied open. Inside, two people sit and talk, and letters in Thai and English drift up between them"></canvas></div></figure></section>
+
+<section id="fin"><p><em>I know which tent I’ll be in.</em></p></section>
+<section id="ps"><div class="t"><p><b>P.S.</b> In January, I’m returning to my monthly Centaur ELT series with a look at how I use AI across my school and other language-learning experiments. Each month, I’ll take you inside one job at the school and show what I handed over to AI, what I kept in human hands, and what I’d do differently next time.</p></div></section>
+<div class="stage" id="close" style="height:260svh"><div class="pin"><canvas role="img" aria-label="The man stands before the mirror again. This time the blocks clear, and the reflection is a centaur with a star for a head."></canvas></div></div>
+<section class="tight" id="refs"><div class="t"><h2 id="references">References</h2>
+<ol class="refs"><li>Chiang, T. (9 February 2023). <a href="https://www.newyorker.com/tech/annals-of-technology/chatgpt-is-a-blurry-jpeg-of-the-web">ChatGPT Is a Blurry JPEG of the Web</a>. The New Yorker.</li>
+<li>Counts, L. (Fall 2026). <a href="https://newsroom.haas.berkeley.edu/magazine/fall-2026/ai-work-intensification-study/">Is AI Making Work Harder? A UC Berkeley Haas Study Finds It Can</a>. Berkeley Haas. Interview with Xingqi Maggie Ye on her research with Aruna Ranganathan.</li>
+<li>Doctorow, C. (2 August 2024). <a href="https://pluralistic.net/2024/08/02/despotism-on-demand/">The reverse-centaur apocalypse is upon us</a>. Pluralistic.</li>
+<li>Halligan, B. (2026). <a href="https://www.youtube.com/watch?v=ill76IbVuM8&amp;t=671s">Notion’s Ivan Zhao: The Refounder</a>. Long Strange Trip, 11:11–12:09. <a href="https://pod.wave.co/podcast/long-strange-trip-ceo-to-ceo-with-brian-halligan/notions-ivan-zhao-the-refounder">Interview transcript</a>.</li>
+<li>Herlihy, D. (13 August 2026). <a href="https://www.damienherlihy.com/post/centaur-elt-effect-becomes-a-prompt">Centaur ELT: When a $10,000 Effect Becomes a Prompt</a>.</li>
+<li>Herlihy, D. (22 September 2026). <a href="https://www.damienherlihy.com/post/centaur-elt-push-the-model-further">Centaur ELT: Let AI Find the Pattern. Let the Teacher Decide What Matters.</a></li>
+<li>Mollick, E. (16 September 2023). <a href="https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged">Centaurs and Cyborgs on the Jagged Frontier</a>. One Useful Thing.</li>
+<li>Rieseberg, F. (13 October 2026). <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">How to be more ambitious: A tutorial for humans with models</a>. See “We have been here before”.</li></ol></div></section>
+</main>
+<dialog id="big" aria-label="Enlarged screenshot"><button type="button">Close</button><div><img src="" alt=""></div></dialog>
+<button id="still" type="button" aria-label="Pause the moving pictures" hidden></button>
+<script is:inline>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;const rm=matchMedia('(prefers-reduced-motion:reduce)');let calm=rm.matches;
+const fit=c=>{const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2,Math.max(1,2880/(w||1))),W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H;c.dirty=1}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]};
+
+/* One black hole in pastel dust: a tilted disc of grains, the light it bends over the top, then the dark. */
+const rnd=(n=>()=>(n=(n*16807)%2147483647)/2147483647)(77);
+const grains=Array.from({length:2200},()=>{const r=1.25+2.1*Math.pow(rnd(),1.7);return{r,a:rnd()*TAU,h:(rnd()-.5)*.07*r,s:.35+rnd()*.75,g:rnd(),f:1-Math.pow((r-1.25)/2.2,.9)}});
+const halo=Array.from({length:800},()=>{const q=Math.pow(rnd(),2);return{r:1.1+q*.8,a:rnd()*TAU,s:.35+rnd()*.75,f:1-q,v:.15+rnd()*.25}});
+const tone=['250,238,212','237,200,120','217,169,79','170,176,200'];
+function hole(x,cx,cy,R,t,o={}){const{seed=0,alpha=1}=o,tilt=.27+.05*Math.sin(t*.8+seed*2),roll=.1*Math.sin(t*1.05+seed*1.7),n=Math.min(1,.35+R/45),k=Math.max(.55,Math.min(1.7,R/22));
+ x.save();x.translate(cx,cy);x.rotate(roll);
+ const glow=x.createRadialGradient(0,0,R*.9,0,0,R*4.2);glow.addColorStop(0,`rgba(237,200,120,${.2*alpha})`);glow.addColorStop(.4,`rgba(217,169,79,${.055*alpha})`);glow.addColorStop(1,'rgba(217,169,79,0)');x.fillStyle=glow;x.beginPath();x.arc(0,0,R*4.2,0,TAU);x.fill();
+ const dot=(px,py,s,c,a)=>{x.globalAlpha=Math.min(1,a)*alpha;x.fillStyle=`rgb(${tone[c]})`;x.fillRect(px-s/2,py-s/2,s,s)};
+ const disc=front=>{for(let i=0,m=grains.length*n;i<m;i++){const g=grains[i],a=g.a+seed+t*2.3/Math.pow(g.r,1.5),y=Math.sin(a);if((y>0)!==front)continue;const c=Math.cos(a),lit=.66-.34*c;dot(c*g.r*R,y*g.r*R*tilt+g.h*R*.35,g.s*k*(front?1.1:.9),g.g>.93?3:g.f>.72?(g.g>.4?0:1):g.g>.5?1:2,(.1+.9*g.f)*lit*1.1)}};
+ disc(false);
+ const ring=x.createRadialGradient(0,0,R*1.02,0,0,R*1.5);ring.addColorStop(0,`rgba(250,232,190,${.75*alpha})`);ring.addColorStop(.28,`rgba(226,180,92,${.34*alpha})`);ring.addColorStop(1,'rgba(217,169,79,0)');x.fillStyle=ring;x.beginPath();x.arc(0,0,R*1.5,Math.PI*.97,Math.PI*2.03);x.arc(0,0,R,Math.PI*2.03,Math.PI*.97,true);x.fill();
+ for(let i=0,m=halo.length*n;i<m;i++){const g=halo[i],a=g.a+t*g.v+seed,up=Math.sin(a)<.05;dot(Math.cos(a)*g.r*R,Math.sin(a)*g.r*R,g.s*k*.9,g.f>.7?0:1,(up?.95:.22)*g.f)}
+ x.globalAlpha=1;const dark=x.createRadialGradient(0,0,R*.9,0,0,R*1.08);dark.addColorStop(0,`rgba(1,2,5,${alpha})`);dark.addColorStop(1,'rgba(1,2,5,0)');x.fillStyle=dark;x.beginPath();x.arc(0,0,R*1.08,0,TAU);x.fill();
+ disc(true);x.globalAlpha=1;x.restore()}
+
+/* Blocks: the picture at a handful of sizes, coarse to whole */
+const load=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+const small=new Map;function blocks(img,cols){const k=img.src+cols;if(!small.has(k)){let w=img.naturalWidth,h=img.naturalHeight,src=img;const rows=Math.round(cols*h/w);while(w/2>cols){w=w>>1;h=h>>1;const c=Object.assign(document.createElement('canvas'),{width:w,height:h});c.getContext('2d').drawImage(src,0,0,w,h);src=c}const c=Object.assign(document.createElement('canvas'),{width:cols,height:rows});c.getContext('2d').drawImage(src,0,0,cols,rows);small.set(k,c)}return small.get(k)}
+const GB=36,steps=[36,52,76,116,180,320,0];
+const glass=[[1474,132],[1520,148],[1537,206],[1526,302],[1509,411],[1493,549],[1478,686],[1454,809],[1440,891],[1015,889],[1031,809],[1048,713],[1053,624],[1077,549],[1118,473],[1138,398],[1152,315],[1174,255],[1241,222],[1317,182],[1399,140]];
+function paint(c,img,p,o){const last=o.clear!==undefined;const key=[c.clientWidth,c.clientHeight,devicePixelRatio,Math.min(steps.length-1,Math.floor(p*steps.length))].join();if(c.key===key)return;c.key=key;const[x,w,h]=fit(c),i=+key.split(',').pop(),cols=last?0:steps[i],W=img.naturalWidth,H=img.naturalHeight;x.fillStyle='#04080f';x.fillRect(0,0,w,h);
+ let s=Math.max(w/W,h/H);const narrow=w/h<1.1;if(narrow)s=Math.max(w/(W*o.span),0);const dw=W*s,dh=H*s,dx=narrow?w/2-dw*o.fx:(w-dw)/2,dy=(h-dh)/2;
+ const put=(n)=>{x.imageSmoothingEnabled=!n;x.imageSmoothingQuality='high';x.drawImage(n?blocks(img,n):img,dx,dy,dw,dh)};put(cols);
+ if(o.glass&&(last?steps[i]:(!cols||cols>GB))){x.save();x.beginPath();o.glass.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](dx+a/1920*dw,dy+b/1080*dh));x.clip();put(last?steps[i]:GB);x.restore()}
+ if(narrow){for(const[y0,y1]of[[dy,dy+dh*.16],[dy+dh,dy+dh*.84]]){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#04080f');g.addColorStop(1,'rgba(4,8,15,0)');x.fillStyle=g;x.fillRect(0,Math.min(y0,y1)-1,w,Math.abs(y1-y0)+2)}}}
+let face;load('/images/posts/the-sharper-the-image-the-blurrier-the-future/portrait.jpg').then(m=>{face=m;if(calm)draw(4000)});
+load('/images/posts/the-sharper-the-image-the-blurrier-the-future/mirror.jpg').then(m=>{if(!m){$('#open').style.height='100svh';$('#close').hidden=true;return}$('#open').img=$('#close').img=m;scroll()});
+
+/* chapters */
+const rail=$('#rail'),heads=$$('main h2');heads.forEach((h,i)=>{h.id||='ch-'+(i+1);const a=document.createElement('a');a.href='#'+h.id;const s=document.createElement('span');s.textContent=h.textContent;a.append(s);rail.append(a);a.addEventListener('click',()=>rail.classList.remove('open'))});
+$('button',rail).onclick=()=>{rail.classList.add('open');$('a',rail).focus({preventScroll:true})};addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('open')){rail.classList.remove('open');$('button',rail).focus()}});addEventListener('pointerdown',e=>{if(!rail.contains(e.target))rail.classList.remove('open')});
+
+/* prompts: whole in the page, typed once when they come into view */
+const rule='<svg class="rule" viewBox="0 0 1200 10" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" d="M0 5.4C60 4.1 130 6.3 210 5S390 3.9 470 5.6 640 6.4 730 4.6 900 4.3 980 5.7 1130 4.4 1200 5.2"/></svg>';
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+$$('.past').forEach(p=>{p.insertAdjacentHTML('afterbegin',rule+'<canvas class="eye" aria-hidden="true"></canvas>');p.insertAdjacentHTML('beforeend','<canvas class="fly" aria-hidden="true"></canvas>'+rule);if(calm)return;
+ const eye=$('.eye',p),fly=$('.fly',p),qs=$$('q',p).map(q=>{const s=q.textContent;q.innerHTML='<span class="sr"></span><span aria-hidden="true"><b style="font-weight:inherit"></b><i></i><u></u></span>';$('.sr',q).textContent=s;$('u',q).textContent=s;return{q,li:q.closest('li'),on:$('b',q),cur:$('i',q),off:$('u',q),s}});
+ qs.forEach((l,i)=>{l.li.classList.toggle('wait',i>0);l.q.classList.add('typing')});qs[0].cur.classList.add('on');let done=false;
+ const show=(l,n)=>{l.on.textContent=l.s.slice(0,n);l.off.textContent=l.s.slice(n)};
+ /* a copy of every letter lifts off the sent prompt and falls into the hole */
+ const swallow=l=>{const P=p.getBoundingClientRect(),E=eye.getBoundingClientRect(),ex=E.left+E.width/2-P.left,ey=E.top+E.height/2-P.top,node=l.on.firstChild,rg=document.createRange(),size=parseFloat(getComputedStyle(l.q).fontSize),bits=[];if(!node)return;
+  [...l.s].forEach((ch,i)=>{if(ch===' '||i>=node.length)return;rg.setStart(node,i);rg.setEnd(node,i+1);const b=rg.getBoundingClientRect();bits.push({ch,x:b.left+b.width/2-P.left,y:b.top+b.height/2-P.top,w:rnd()})});
+  bits.sort((a,b)=>Math.hypot(a.x-ex,a.y-ey)-Math.hypot(b.x-ex,b.y-ey));const gap=Math.min(26,900/bits.length),t0=performance.now(),D=1250;
+  const step=now=>{const[x,w,h]=fit(fly);x.clearRect(0,0,w,h);if(done||calm)return;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#edc878';let live=0;
+   bits.forEach((b,i)=>{const q=(now-t0-i*gap)/D;if(q>=1)return;live=1;if(q<=0)return;const e=q*q*(1.6*q+.0)/1.6,r=1-e,a=Math.pow(q,5)*2.2,dx=(b.x-ex)*r,dy=(b.y-ey)*r-Math.sin(q*Math.PI)*(14+b.w*26),c=Math.cos(a),s=Math.sin(a);x.globalAlpha=clamp(q*6)*clamp((1-q)*7)*.95;x.save();x.translate(ex+dx*c-dy*s,ey+(dx*s+dy*c));x.rotate(a+q*(b.w-.5)*2);x.font=`300 ${size*(1-.72*e)}px Outfit,sans-serif`;x.fillText(b.ch,0,0);x.restore();if(q>.86)p.gulp=1});
+   if(live)requestAnimationFrame(step);else x.clearRect(0,0,w,h)};requestAnimationFrame(step)};
+ const finish=()=>{done=true;qs.forEach((l,i)=>{show(l,l.s.length);l.li.classList.remove('wait');l.q.classList.remove('typing','send');l.cur.classList.toggle('on',i===qs.length-1);l.cur.classList.remove('busy')})};p.finish=finish;
+ new IntersectionObserver(async(e,ob)=>{if(!e.some(e=>e.isIntersecting))return;ob.disconnect();
+  new IntersectionObserver((e,o2)=>{if(e.every(e=>!e.isIntersecting)){o2.disconnect();finish()}}).observe(p);
+  for(const[k,l]of qs.entries()){if(done)return;l.li.classList.remove('wait');l.cur.classList.add('on');await nap(k?900:1000);l.cur.classList.add('busy');const step=Math.min(52,2000/l.s.length);
+   for(let i=1;i<=l.s.length;i++){if(done||calm)return finish();show(l,i);await nap(step*(l.s[i-1]===' '?1.5:.6+Math.random()*.7))}
+   l.cur.classList.remove('busy');await nap(480);if(done||calm)return finish();l.q.classList.remove('typing');l.q.classList.add('send');swallow(l);await nap(320);l.q.classList.remove('send');if(k<qs.length-1)l.cur.classList.remove('on')}},{rootMargin:'0px 0px -26% 0px'}).observe($('ol',p))});
+
+/* scroll-driven things */
+const wides=$$('.wide'),stages=$$('.stage'),plateFigs=$$('[data-fig=plates]');const words=['','World-building.','App design.','Graded language.'];
+plateFigs.forEach(f=>{f.n=+f.dataset.from;f.t0={}});
+function scroll(){const vh=innerHeight,vw=document.documentElement.clientWidth,col=Math.min(580,vw-52);
+ stages.forEach(s=>{const r=s.getBoundingClientRect();if(s.img&&r.bottom>0&&r.top<vh){const p=clamp(-r.top/(r.height-vh)*1.12);if(s.id==='open')$('canvas',s).style.transform=vw/vh<1.1?`translateY(${-11*(1-clamp(-r.top/(vh*.8)))}svh)`:'';paint($('canvas',s),s.img,p,s.id==='open'?{span:.55,fx:.575,glass}:{span:.55,fx:.575,glass,clear:p})}});
+ wides.forEach(w=>{const r=w.getBoundingClientRect();if(calm||r.bottom<0||r.top>vh)return;const p=clamp((vh*.92-r.top)/(vh*.8)),e=p*p*(3-2*p);w.style.setProperty('--ix',(vw-col)/2*(1-e)-vw*.14*e+'px')});
+ let now=-1;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<vh*.5)now=i});if(scrollY+vh>=document.documentElement.scrollHeight-4)now=heads.length-1;$$('a',rail).forEach((a,i)=>{a.classList.toggle('now',i===now);i===now?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ plateFigs.forEach(f=>{let n=+f.dataset.from;$$('[data-n]',f.parentNode).forEach(p=>{if(p.getBoundingClientRect().top<vh*.72)n=+p.dataset.n});const all=$$('[data-n]',f.parentNode).map(p=>+p.dataset.n);if(calm)n=Math.max(n,...all);else if(vw<1100&&all.length){const top=f.getBoundingClientRect().top,from=+f.dataset.from,max=Math.max(...all);n=from;for(let i=0;i<max-from;i++)if(top<vh*(.7-.22*i))n++}f.n=Math.min(3,n);const wb=$('[data-wobble]',f.parentNode);f.shaky=!calm&&wb&&(vw<1100?f.getBoundingClientRect().top<vh*.12:wb.getBoundingClientRect().top<vh*.7);$('figcaption',f).textContent=words[f.n]||'\u00a0'})}
+let q=0;const ask=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;scroll()})}};addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{ask();if(calm)draw(4000)});
+
+/* things that move beside the text; only while on screen */
+const seen=new Set,io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));if(calm)draw(4000)});
+const slots=[[.4,.12],[.19,.34],[.61,.42],[.81,.24]];
+const say='rollupseethelargelanguageeatingmodelwordsinternettextnewspagesstories'.split('');
+const letters=say.map((c,i)=>({c,o:i/say.length,a:i*2.399,s:.8+rnd()*.7}));
+/* gold line sketches. Wheels are cut out once so they can turn; the drawing is swept in like a compass stroke */
+const sketch={eat:['/images/posts/the-sharper-the-image-the-blurrier-the-future/sk-machine.png',[[542,865,55,1.1],[327,873,50,-1.3],[381,822,27,2.4]]],jpeg:['/images/posts/the-sharper-the-image-the-blurrier-the-future/sk-camera.png',[]],book:['/images/posts/the-sharper-the-image-the-blurrier-the-future/sk-book.png',[[330,812,54,.7],[364,727,29,-1.3]]],keys:['/images/posts/the-sharper-the-image-the-blurrier-the-future/sk-screen.png',[[420,715,62,.6],[362,802,39,-.95],[478,802,39,-.95]]],lens:['/images/posts/the-sharper-the-image-the-blurrier-the-future/sk-lens.png',[[166,526,62,.8],[674,526,62,.8]]],reverse:['/images/posts/the-sharper-the-image-the-blurrier-the-future/sk-reverse.png',[[589,533,110,.35],[458,592,46,-.85],[511,689,57,.7],[646,731,81,-.5],[546,765,22,1.8]]],tent:['/images/posts/the-sharper-the-image-the-blurrier-the-future/sk-tent.png',[]]};
+let fontsIn=false;document.fonts.ready.then(()=>{fontsIn=true;if(calm)draw(4000)});
+const canv=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+for(const k in sketch){const o=sketch[k];load(o[0]).then(m=>{if(!m)return;const b=canv(m.naturalWidth,m.naturalHeight),g=b.getContext('2d');g.drawImage(m,0,0);
+  o.wheels=o[1].map(([a,c,r,v])=>{const d=canv(r*2,r*2),e=d.getContext('2d');e.beginPath();e.arc(r,r,r,0,TAU);e.clip();e.drawImage(m,r-a,r-c);g.save();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(a,c,r,0,TAU);g.fill();g.restore();return{d,a,c,r,v}});o.base=b;if(calm)draw(4000)})}
+function plate(f,x,w,h,t,under){const o=sketch[f.dataset.fig];if(!o.base)return;const W=o.base.width,H=o.base.height,k=Math.min(w/W,h/H),ox=(w-W*k)/2,oy=(h-H*k)/2;if(!calm&&f.t0s===undefined&&x.canvas.getBoundingClientRect().top>innerHeight*.7)return;f.t0s??=t;const p=calm?1:clamp((t-f.t0s)/1.9),v=clamp(p*3-2);
+  x.save();x.translate(ox,oy);x.scale(k,k);if(under&&v)under(v);
+  let c=x;if(p<1){x.imageSmoothingQuality='high';x.globalAlpha=.2*clamp(p*8);x.drawImage(o.base,0,0);x.globalAlpha=1;f.off??=canv(1,1);f.off.width=x.canvas.width;f.off.height=x.canvas.height;c=f.off.getContext('2d');c.setTransform(x.getTransform())}
+  c.imageSmoothingQuality='high';c.drawImage(o.base,0,0);for(const q of o.wheels){c.save();c.translate(q.a,q.c);c.rotate(t*q.v);c.drawImage(q.d,-q.r,-q.r);c.restore()}
+  if(p<1){const e=p*(2-p)*1.12,g=c.createConicGradient(-Math.PI/2,W/2,H/2);g.addColorStop(0,'#000');g.addColorStop(clamp(e-.12),'#000');g.addColorStop(clamp(e),e>=1.12?'#000':'transparent');if(e<1)g.addColorStop(1,'transparent');c.globalCompositeOperation='destination-in';c.fillStyle=g;c.fillRect(-W,-H,W*3,H*3);x.setTransform(1,0,0,1,0,0);x.drawImage(f.off,0,0);x.setTransform(c.getTransform())}
+  return v}
+const kinds={
+ plates(f,x,w,h,t){const o=sketch.plates;f.up??=[0,1,2,3].map(i=>i<f.n&&f.n>1?1:0);const act=slots.slice(0,f.n).map(s=>s[0]),to=act.length?.5-(Math.min(...act)+Math.max(...act))/2:.1,dt=Math.min(.05,t-(f.last??t)),ez=calm?1:1-Math.exp(-dt*2.7);f.last=t;f.wob=(f.wob||0)+((f.shaky?1:0)-(f.wob||0))*ez*.6;f.dx=f.dx===undefined?to:f.dx+(to-f.dx)*ez;const k=w*.00063,foot=h-4,neck=foot-330*k;slots.forEach(([a,b],i)=>{const on=i<f.n;f.up[i]+=((on?1:0)-f.up[i])*ez;const u=f.up[i];if(u<.01)return;const px=(a+f.dx)*w,R=Math.min(w/21,18),top=h*(b+(1-u)*.12),W=f.wob??=0,sway=Math.sin(t*1.15+i*1.7)*2.4+Math.sin(t*3.1+i*2.3)*W*R*.8;
+   if(o.base){x.save();x.beginPath();x.rect(0,foot-332*k*u,w,h);x.clip();x.imageSmoothingQuality='high';for(let n=0;n<2;n++)x.drawImage(o.base,120,262,400,378,px-200*k,neck,400*k,378*k);x.restore()}
+   x.strokeStyle=`rgba(226,186,112,${u})`;
+   for(const[d,l]of[[-1,1.1],[1,.7]]){x.lineWidth=l;x.beginPath();x.moveTo(px+sway+d,top+R*1.05);x.quadraticCurveTo(px+sway*.3+d,h*.6,px+d,neck+2);x.stroke()}
+   x.save();x.translate(px+sway,top);x.rotate(Math.sin(t*3.1+i*2.3+.6)*.42*W);hole(x,0,0,R,t,{seed:i*1.9,alpha:u});x.restore()})},
+ eat(f,x,w,h,t){const v=plate(f,x,w,h,t);if(v===undefined)return;if(v){x.textAlign='center';x.textBaseline='middle';
+   if(!fontsIn)return x.restore();for(const l of letters){l.g??=(()=>{const c=canv(128,128),g=c.getContext('2d');g.textAlign='center';g.textBaseline='middle';g.fillStyle=l.s>1.1?'#edc878':'#eceae3';g.font='400 80px Fraunces,Georgia,serif';g.fillText(l.c,64,64);return c})();const p=(l.o+t*.04)%1;let X,Y,z=1,e;if(p<.3){const q=p/.3,m=Math.pow(1-q,1.5);X=419+Math.cos(l.a*3)*235*m;Y=15+q*q*262;z=1-.35*q;e=clamp(q*5)*clamp((1-q)*6)}else if(p<.4)continue;else{const q=(p-.4)/.6,r=166*Math.pow(1-q,.75)+34,a=-Math.PI/2+q*4+Math.pow(q,3)*9;X=419+Math.cos(a)*r*(.35+.65*clamp(q*4));Y=583+Math.sin(a)*r;z=.85*(1-q*.6);e=clamp(q*9)*clamp((1-q)*7)}
+    x.save();x.translate(X,Y);x.rotate(Math.sin(l.a+t)*.5+p*4);x.globalAlpha=e*.95*v;const S=64*l.s*z;x.drawImage(l.g,-S/2,-S/2,S,S);x.restore()}
+   hole(x,419,583,50,t,{seed:1,alpha:v})}x.restore()},
+ jpeg(f,x,w,h,t){const m=face;const v=plate(f,x,w,h,t,v=>{if(!m)return;const T=(t-f.t0s)%14,n=calm?34:T<2.6?[14,14,14,14,22,34,56][Math.min(6,Math.floor(T/.52))]||0:T<11.5?0:[56,34,22,14,14][Math.min(4,Math.floor((T-11.5)/.5))];
+   f.crop=m;
+   x.globalAlpha=v;if(!n)x.drawImage(f.crop,297,163,246,304);else{f.t??=canv(1,1);f.t.width=n;f.t.height=Math.round(n*1.2375);const g=f.t.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(f.crop,0,0,f.t.width,f.t.height);x.imageSmoothingEnabled=false;x.drawImage(f.t,297,163,246,304);x.imageSmoothingEnabled=true}x.globalAlpha=1});if(v!==undefined)x.restore()},
+ book(f,x,w,h,t){if(plate(f,x,w,h,t)!==undefined)x.restore()},
+ /* the Thai keyboard: real words typed on the real layout, each key lighting as it is pressed */
+ keys(f,x,w,h,t){const v=plate(f,x,w,h,t);if(v===undefined)return;const T=calm?3.2:Math.max(0,t-f.t0s-2),word=thai[calm?0:Math.floor(T/5.2)%thai.length],q=T%5.2,n=calm?word.length:clamp(Math.floor(q/.34),0,word.length),hit=calm||n&&q<n*.34+.24&&n<=word.length?word[n-1]:'',out=calm?1:clamp((5.2-q)*3);
+  x.textAlign='center';x.textBaseline='alphabetic';x.globalAlpha=v*out;x.fillStyle='#eceae3';x.font='400 78px "Noto Sans Thai",Fraunces,sans-serif';const s=word.slice(0,n),W=x.measureText(s).width;x.fillText(s,420,290);x.globalAlpha=v*(calm||q<word.length*.34||t*1.06%1<.5?1:0);x.fillStyle='#edc878';x.fillRect(420+W/2+8,226,4,78);
+  x.textBaseline='middle';x.font='400 21px "Noto Sans Thai",sans-serif';x.lineWidth=1.4;kb.forEach((row,r)=>row.forEach((k,i)=>{const X=420+(i-(row.length-1)/2)*40+(r===2?-6:0),Y=363+r*39,on=k===hit;x.globalAlpha=v*(on?1:.8);x.beginPath();x.roundRect(X-17,Y-16.5,34,33,5);if(on){x.fillStyle='#edc878';x.fill()}else{x.strokeStyle='rgba(231,190,116,.75)';x.stroke()}x.fillStyle=on?'#04080f':'#edc878';x.fillText(k,X,Y+1)}));x.restore()},
+ /* a transcript runs through the lens; the phrase she is looking for lights up */
+ lens(f,x,w,h,t){const v=plate(f,x,w,h,t);if(v===undefined)return;const cx=420,cy=340,R=176,L=46,off=calm?0:(t-f.t0s)*26;x.save();x.beginPath();x.arc(cx,cy,R,0,TAU);x.clip();x.textBaseline='middle';
+  for(let i=Math.floor((off-R)/L);i<=Math.ceil((off+R)/L);i++){const y=cy+i*L-off,k=((i%7)+7)%7,near=1-clamp(Math.abs(y-cy)/R),e=v*clamp(near*2.6);x.globalAlpha=e*.62;x.fillStyle='#d9a94f';x.beginPath();x.roundRect(cx-150,y-4,34,8,4);x.fill();
+   if(k===0){const g=clamp((near-.45)*4);x.globalAlpha=e;x.fillStyle=g>.5?'#fbe6b4':'#d9a94f';x.font=`italic 400 ${30+g*9}px Fraunces,Georgia,serif`;x.textAlign='left';x.fillText('“Good work.”',cx-98,y)}
+   else{x.globalAlpha=e*.42;const a=grains[k*13].g*70+70,b=grains[k*29].g*60+20;x.beginPath();x.roundRect(cx-98,y-4,a,8,4);x.roundRect(cx-88+a,y-4,b,8,4);x.fill()}}
+  x.restore();x.restore()},
+ reverse(f,x,w,h,t){if(plate(f,x,w,h,t)!==undefined)x.restore()},
+ /* two voices, one Thai and one English, rising out of the tent together */
+ tent(f,x,w,h,t){const v=plate(f,x,w,h,t);if(v===undefined)return;x.textAlign='center';x.textBaseline='middle';talk.forEach((c,i)=>{const p=calm?(i+.5)/talk.length:((i/talk.length+(t-f.t0s)*.055)%1),d=i%2?1:-1,a=grains[i*7].g-.5,X=420+d*(62*Math.pow(1-p,2)+(12+Math.sin(p*7+i)*14)*p*1.6)+a*20,Y=812-p*170;x.globalAlpha=v*clamp(p*7)*clamp((1-p)*4);x.fillStyle=d<0?'#edc878':'#eceae3';x.font=`400 ${26+p*10}px ${d<0?'"Noto Sans Thai"':'Fraunces'},sans-serif`;x.save();x.translate(X,Y);x.rotate(a*.6+Math.sin(t+i)*.12);x.fillText(c,0,0);x.restore()});x.restore()}};
+const kb=['ๅ/-ภถุึคตจขช','ๆไำพะัีรนยบล','ฟหกดเ้่าสวง','ผปแอิืทมใฝ'].map(s=>[...s]),thai=['สวัสดี','เรียน','สนุก','ไทย'],talk=[...'กhนeรlมlสoดyงaอsบu'];
+document.fonts.load('400 40px "Noto Sans Thai"','ส').then(()=>{if(calm)draw(4000)}).catch(()=>{});
+/* foot x, foot y, how far the top leans, how far it has dropped, how much it sways */
+const poles=[[223,868,-46,6,9],[593,857,92,22,15],[961,862,-20,0,7],[1328,857,50,10,12],[1697,868,-130,54,20]];
+function draw(ms){const t=ms/1000;for(const c of seen){const[x,w,h]=fit(c);x.clearRect(0,0,w,h);const f=c.closest('.fig');
+  if(f)kinds[f.dataset.fig](f,x,w,h,t);
+  else if(c.closest('#path')){const s=w/1920;for(let i=0;i<260;i++){const g=grains[i*7],p=(g.g*3+t*.035*(.6+g.s))%1,r=(178+(1-p)*520)*s,a=g.a+p*p*5+t*.05;x.globalAlpha=clamp(p*4)*clamp((1-p)*7)*.75;x.fillStyle=`rgb(${tone[i%4?1:0]})`;const z=g.s*2.1*Math.max(s,.45);x.fillRect(960*s+Math.cos(a)*r,440*s+Math.sin(a)*r*.36,z,z)}x.globalAlpha=1}
+  else if(c.closest('#ring')){const s=w/1920;const near=innerWidth/innerHeight<1.1?.8:1;poles.forEach(([a,b,lean,drop,sway],i)=>{const R=(i===2?30:i%2?34:38)*s,fx=(961+(a-961)*near)*s,fy=b*s,lx=(lean+sway*(Math.sin(t*1.1+i*1.7)+.35*Math.sin(t*2.7+i*2.3)))*near,tx=fx+lx*s,ty=(236+drop)*s,bend=[fx-lx*.22*s,(fy+ty)/2],ang=Math.atan2(tx-bend[0],bend[1]-ty);
+   x.save();if(i===2){x.beginPath();x.rect(0,0,w,674*s);x.clip()}x.lineCap='round';for(const[lw,c]of[[9,'rgba(217,169,79,.05)'],[4,'rgba(217,169,79,.13)'],[1.5,'rgba(226,188,112,.8)']]){x.strokeStyle=c;x.lineWidth=Math.max(lw*s,lw>2?0:.8);x.beginPath();x.moveTo(fx,fy);x.quadraticCurveTo(bend[0],bend[1],tx,ty);x.stroke()}x.restore();
+   if(i!==2){const g=x.createRadialGradient(fx,fy,0,fx,fy,16*s);g.addColorStop(0,'rgba(250,225,165,.75)');g.addColorStop(.3,'rgba(217,169,79,.28)');g.addColorStop(1,'rgba(217,169,79,0)');x.fillStyle=g;x.fillRect(fx-16*s,fy-16*s,32*s,32*s)}
+   x.save();x.translate(tx,ty);x.rotate(ang*1.7);hole(x,0,-R*.75,R,t,{seed:i*1.9});x.restore()})}
+  else if(c.matches('.eye')){const p=c.parentNode;p.g=(p.g||0)*.93+(p.gulp?.07:0);p.gulp=0;hole(x,w/2,h/2,w/12*(1+p.g*.2),t,{seed:3})}}}
+$$('.fig canvas,.past .eye,#ring canvas,#path canvas').forEach(c=>io.observe(c));
+/* the shelf: the book you point at turns to show its cover; until then they take turns */
+const shelf=$('.shelf');{const bs=$$('.book',shelf);let at=0,free=true,inView=false;bs.forEach(b=>$('.cover',b).dataset.name=$('em',b).textContent);
+ const open=i=>{at=i;bs.forEach((b,k)=>b.classList.toggle('open',k===i));};open(0);
+ bs.forEach((b,i)=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){free=false;open(i)}});b.addEventListener('focus',()=>{if(b.matches(':focus-visible')){free=false;open(i)}});b.addEventListener('click',e=>{free=false;if(at!==i){e.preventDefault();open(i)}})});
+ new IntersectionObserver(e=>inView=e.at(-1).isIntersecting,{threshold:.6}).observe($('.books',shelf));setInterval(()=>{if(free&&inView&&!calm&&!document.hidden)open((at+1)%bs.length)},4200)}
+/* screenshots open large */
+const big=$('#big');$$('.shots button').forEach(b=>b.onclick=()=>{const a=$('img',b),m=$('img',big);m.src=a.src;m.alt=a.alt;big.showModal()});$('button',big).onclick=()=>big.close();big.addEventListener('click',e=>{if(e.target===big)big.close()});
+/* one button stops everything that moves by itself */
+let raf=0;const loop=ms=>{draw(ms);raf=requestAnimationFrame(loop)},still=$('#still');
+const setCalm=v=>{calm=v;cancelAnimationFrame(raf);document.body.classList.toggle('still',v);still.classList.toggle('off',v);still.setAttribute('aria-label',v?'Play the moving pictures':'Pause the moving pictures');scroll();if(v){wides.forEach(w=>w.style.removeProperty('--ix'));$$('.past').forEach(p=>p.finish?.());draw(4000)}else raf=requestAnimationFrame(loop)};
+let sy=scrollY;addEventListener('scroll',()=>{const d=scrollY-sy;if(Math.abs(d)>6){still.classList.toggle('away',d>0&&scrollY>200);sy=scrollY}},{passive:true});still.hidden=false;still.onclick=()=>setCalm(!calm);rm.addEventListener('change',e=>setCalm(e.matches));setCalm(calm);
+addEventListener('load',scroll);scroll();
+</script>
+<script is:inline>
+  /* Same analytics events as the other posts */
+  {
+    const details = {
+      post_title: document.body.dataset.title,
+      post_category: document.body.dataset.category,
+      post_path: location.pathname,
+    };
+    window.posthog?.capture('post_viewed', details);
+    const refs = document.querySelector('#refs');
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      seen.disconnect();
+      window.posthog?.capture('post_read_completed', details);
+    });
+    if (refs) seen.observe(refs);
+  }
+</script>
+  </body>
+</html>
