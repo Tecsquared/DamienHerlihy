@@ -33,12 +33,10 @@ constellations (patterns), and galaxies (essays), plus a library of book/resourc
 - [TextFX: Lupe Fiasco](https://www.damienherlihy.com/post/textfx-lupe-fiasco) — Library
 
 ### Learning How to Learn
-- [Learning How to Learn: The State of Play for Teachers](https://www.damienherlihy.com/post/learning-how-to-learn-the-state-of-play-for-teachers) — Galaxy / Essay
 - [Learning How To Learn](https://www.damienherlihy.com/post/learning-how-to-learn) — Library
 - [A Narrow Window for Feedback](https://www.damienherlihy.com/post/feedback) — Star / Note
 
 ### Personal Knowledge Management
-- [PKM for Teachers: The State of Play](https://www.damienherlihy.com/post/personal-knowledge-management-for-teachers-the-state-of-play) — Galaxy / Essay
 - [Building a Second Brain](https://www.damienherlihy.com/post/building-a-second-brain-tiago-forte) — Library
 - [Digital Gardens: Maggie Appleton](https://www.damienherlihy.com/post/maggie-appleton) — Library
 
